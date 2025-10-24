@@ -10,3 +10,4 @@ class Curl:
 
     ACCEPT_ORDER = f'{BASE_URL}/api/v1/orders/accept/:id'
     GET_ORDER_BY_TRACK = f'{BASE_URL}/api/v1/orders/track'
+    CANCEL_ORDER = f'{BASE_URL}/api/v1/orders/cancel'
