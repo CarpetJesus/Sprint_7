@@ -1,6 +1,5 @@
 import pytest
 import allure
-from api.api_methods import ApiMethods
 from test_data import colors_for_order
 
 
@@ -11,7 +10,9 @@ class TestOrderCreate:
         "colors", colors_for_order
     )
     def test_create_order_with_colors(self, make_order, colors):
-        payload, track = make_order(colors)
+        with allure.step(f"Создание заказа с цветами: {colors}"):
+            payload, track = make_order(colors)
 
-        assert track is not None, "В ответе отсутствует track"
-        assert track != 0, "track должен быть положительным числом"
+        with allure.step(f"Проверка, что track существует и корректен"):
+            assert track is not None, "В ответе отсутствует track"
+            assert track != 0, "track должен быть положительным числом"
