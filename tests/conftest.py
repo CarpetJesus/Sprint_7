@@ -17,12 +17,19 @@ def new_courier():
     ApiMethods().delete_courier(courier_id)
 
 @pytest.fixture
-def new_order(request):
-    colors = getattr(request, "param", [])
-    payload = generate_order(colors)
-    response = ApiMethods().create_order(payload)
-    track = response.json()["track"]
+def make_order():
+    created_tracks = []
 
-    yield payload, track
+    def _make_order(colors):
+        payload = generate_order(colors)
+        response = ApiMethods.create_order(payload)
+        assert response.status_code == 201, f"Ошибка при создании заказа: {response.text}"
+        track = response.json()["track"]
+        created_tracks.append(track)
+        return payload, track
 
-    ApiMethods.cancel_order(track)
+    yield _make_order
+
+    # Teardown — отмена всех созданных заказов
+    for track in created_tracks:
+        ApiMethods.cancel_order(track)

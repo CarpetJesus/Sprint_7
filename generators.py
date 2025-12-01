@@ -21,6 +21,6 @@ def generate_order(colors=None):
         "rentTime": fake.random_int(min=1, max=7),
         "deliveryDate": fake.date_between(start_date='today', end_date='+30d').isoformat(),
         "comment": fake.sentence(),
-        "color": colors if colors else []
+        "color": colors or []
     }
 

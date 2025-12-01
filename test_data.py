@@ -1,9 +1,9 @@
 
 courier_missing_fields_payloads = [
-    {},  # нет данных
-    {"login": "test"},  # нет пароля и имени
-    {"password": "1234"},  # нет логина
-    {"firstName": "John"}  # нет логина и пароля
+    {},
+    {"login": "test"},
+    {"password": "1234"},
+    {"firstName": "John"}
 ]
 
 
@@ -18,4 +18,11 @@ login_wrong_credentials_payloads = [
     ("unknown_user_123", "wrongpass"),
     ("no_such_login", "12345"),
     ("valid_login_but_wrong", "wrong"),
+]
+
+colors_for_order = [
+    ["BLACK"],
+    ["GREY"],
+    ["BLACK", "GREY"],
+    [],  # без цвета
 ]
