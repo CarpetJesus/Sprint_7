@@ -12,7 +12,7 @@ def new_courier():
     })
     courier_id = login_response.json()["id"]
 
-    yield create_response, courier_data, courier_id
+    yield [create_response, courier_data, courier_id]
 
     ApiMethods().delete_courier(courier_id)
 
