@@ -11,7 +11,7 @@ def generate_courier():
         "firstName": fake.first_name().lower()
     }
 
-def generate_order():
+def generate_order(colors=None):
     return {
         "firstName": fake.first_name(),
         "lastName": fake.last_name(),
@@ -24,5 +24,3 @@ def generate_order():
         "color": colors if colors else []
     }
 
-gg = generate_courier()
-print(gg)
