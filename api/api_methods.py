@@ -11,7 +11,7 @@ class ApiMethods:
         return requests.post(f"{BASE_URL}{LOGIN_COURIER}", json=data)
 
     @staticmethod
-    def delete_courier(data):
+    def delete_courier(courier_id):
         return requests.delete(f"{BASE_URL}{DELETE_COURIER}{courier_id}")
 
     @staticmethod

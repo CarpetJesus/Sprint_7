@@ -6,7 +6,7 @@ fake = Faker()
 
 def generate_courier():
     return {
-        "login": fake.first_name().lower(),
+        "login": fake.user_name().lower() + str(random.randint(1000, 9999)),
         "password": ''.join(random.choices(string.digits, k=5)),
         "firstName": fake.first_name().lower()
     }
@@ -24,3 +24,5 @@ def generate_order():
         "color": colors if colors else []
     }
 
+gg = generate_courier()
+print(gg)
