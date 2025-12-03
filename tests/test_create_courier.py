@@ -2,16 +2,20 @@ import pytest
 import allure
 from api.api_methods import ApiMethods
 from test_data import courier_missing_fields_payloads
+from generators import generate_courier
 
 
 class TestCreateCourier:
 
     @allure.title("Создание курьера с корректными данными")
-    def test_create_courier_success(self, new_courier):
+    def test_create_courier_success(self):
+        courier_data = generate_courier()
+
+        with allure.step("Отправляем запрос на создание курьера"):
+            response = ApiMethods.create_courier(courier_data)
         with allure.step("Проверяем ответ на создание курьера"):
-            create_response = new_courier[0]
-            assert create_response.status_code == 201
-            assert create_response.json().get("ok") is True
+            assert response.status_code == 201
+            assert response.json().get("ok") is True
 
     @allure.title("Ошибка 400 — отсутствуют обязательные поля при создании курьера")
     @pytest.mark.parametrize("payload", courier_missing_fields_payloads)

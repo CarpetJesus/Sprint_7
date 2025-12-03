@@ -29,9 +29,9 @@ class TestLoginCourier:
     def test_login_wrong_credentials(self, login, password):
         with allure.step(f"Попытка логина с неверными данными login='{login}', password='{password}'"):
             response = ApiMethods.login_courier({"login": login, "password": password})
-            assert response.status_code in (400, 404)
-            if response.status_code == 404:
-                assert "Учетная запись не найдена" in response.json()["message"]
+
+            assert response.status_code == 404
+            assert "Учетная запись не найдена" in response.json()["message"]
 
 
 
